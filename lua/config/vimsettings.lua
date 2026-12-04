@@ -14,4 +14,11 @@ vim.g.mapleader = "\\"
 vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
 vim.keymap.set("n", "<leader>f", vim.cmd.Files)
 vim.keymap.set("n", "<leader>F", vim.cmd.Rg)
-
+vim.api.nvim_create_user_command(
+  "EditHere",
+  function(command_args)
+    local directory = vim.fn.expand("%:p:h") .. "/"
+    vim.cmd.edit(directory .. command_args.args)
+  end,
+  { nargs = 1 }
+)
