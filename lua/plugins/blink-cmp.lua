@@ -13,8 +13,8 @@ return {
     opts = {
         keymap = {
             preset = 'default',
-            ['<C-j>'] = { 'select_next', 'fallback' },
-            ['<C-k>'] = { 'select_prev', 'fallback' },
+            -- ['<C-j>'] = { 'select_next', 'fallback' },
+            -- ['<C-k>'] = { 'select_prev', 'fallback' },
             ['<Tab>'] = {
                 function(cmp)
                     if cmp.snippet_active() then return cmp.accept()
